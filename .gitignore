@@ -1,0 +1,22 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+out/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Test results
+TestResults/
+coverage/
+
+# Local settings and secrets
+appsettings.Local.json
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

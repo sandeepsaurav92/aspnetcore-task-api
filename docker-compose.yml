@@ -1,0 +1,34 @@
+# Runs the API and SQL Server together with one command: docker compose up --build
+# The password below is a local development placeholder only.
+# Change it before using this anywhere real, and never commit real secrets.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tasktracker-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Inside the compose network the database is reached by its service
+      # name "sqlserver", not by localhost.
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=TaskTrackerDb;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True"
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: tasktracker-sqlserver
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
+    volumes:
+      # Named volume so data survives "docker compose down".
+      - sqlserver-data:/var/opt/mssql
+
+volumes:
+  sqlserver-data:
